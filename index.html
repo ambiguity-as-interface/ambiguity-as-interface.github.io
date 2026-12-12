@@ -92,14 +92,82 @@ body{font-size:14px;line-height:1.65}
 @media(max-width:600px){.hero-grid{grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(38px,9vw,54px)}.hero-framing{max-width:430px}.hero-actions{flex-direction:row;align-items:center;gap:20px}.subtitle{font-size:20px}.hero-note{font-size:13px}.facts{grid-template-columns:1fr 1fr;gap:17px 22px}.facts dd{font-size:11px}.section{grid-template-columns:1fr;gap:20px;padding:32px 0}.section-marker{display:flex;gap:12px;align-items:baseline}.section-number{margin:0}.section-marker h2{font-size:20px}.section-marker h2 br{display:none}.lede{font-size:18px;line-height:1.35}.themes-grid{grid-template-columns:1fr 1fr;gap:25px}.theme svg.theme-art{max-width:180px;margin:8px 0 14px}.theme h3{font-size:17px}.theme p{font-size:12px}.status-card dl{display:block}.status-card dl div{display:flex;justify-content:space-between;gap:20px}.status-card dt{margin:0}.organizer-grid{grid-template-columns:1fr 1fr}.organizer{grid-template-columns:19px 1fr}.two-column{grid-template-columns:1fr;gap:18px}.footer-bottom{display:block}.footer h2{font-size:25px}.footer-top{display:flex;align-items:start}.footer-top>a{margin:0;white-space:nowrap}.header-inner{gap:12px}.brand{font-size:9px}}
 @media(max-width:440px){.nav{top:56px;padding:12px 20px}.nav a,.nav a:nth-child(2){font-size:13px;padding:9px 0}.menu-toggle{font-size:11px;padding:3px 9px}.hero h1{letter-spacing:-.045em}.organizer h3{font-size:14px}.affiliation{font-size:10px}}
 @media print{.hero>.wrap,.themes-section>.wrap,.footer>.wrap{padding-left:0}.hero-grid{display:block}.hero h1{font-size:40px}.section{padding:20px 0}}
+.header {
+  height: 68px;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.header .brand img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.header .nav {
+  align-items: center;
+  gap: 24px;
+}
+
+.header .nav a {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.header .nav a:hover {
+  color: #784775;
+}
+
+@media (max-width: 700px) {
+  .header { height: 60px; }
+  .header .brand { font-size: 12px; gap: 8px; }
+  .header .brand img { height: 32px; }
+
+  .header .menu-toggle {
+    display: block;
+    color: var(--ink);
+    border-color: var(--line);
+    font-size: 13px;
+  }
+
+  .header .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    visibility: hidden;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header .nav[data-open="true"] { visibility: visible; }
+  .header .nav a:nth-child(n) { display: block; padding: 9px 0; }
+}
 </style>
+     
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap header-inner"><a class="brand" href="#top" aria-label="Ambiguity as Interface, home"><img
   src="./big-banner-logo2.svg"
   alt="CHI 2027"
-  style="display: block; height: 24px; width: auto;"
 > AMBIGUITY AS INTERFACE</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#themes">Themes</a><a href="#participation">Participate</a><a href="#program">Program</a><a href="#organizers">Organizers</a></nav></div></header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="title"><div class="wrap"><div class="hero-top">
